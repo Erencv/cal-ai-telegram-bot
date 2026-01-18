@@ -1,0 +1,27 @@
+[Unit]
+Description=Meal Analyzer Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=your_username
+WorkingDirectory=/path/to/cal_ai_telegram
+Environment="PATH=/path/to/cal_ai_telegram/venv/bin"
+ExecStart=/path/to/cal_ai_telegram/venv/bin/python bot.py
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=meal-bot
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+
